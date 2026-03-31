@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sushree 💖</title>
+
+<link rel="icon" href="https://fav.farm/🎂" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    text-align:center;
+    overflow-x:hidden;
+
+    background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffdde1,#fccb90);
+    background-size:400% 400%;
+    animation:gradientMove 8s ease infinite;
+}
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.name span {
+    display: inline-block;
+    animation: bounce 1.5s infinite;
+}
+.name span:nth-child(1){animation-delay:0s;}
+.name span:nth-child(2){animation-delay:0.1s;}
+.name span:nth-child(3){animation-delay:0.2s;}
+.name span:nth-child(4){animation-delay:0.3s;}
+.name span:nth-child(5){animation-delay:0.4s;}
+.name span:nth-child(6){animation-delay:0.5s;}
+.name span:nth-child(7){animation-delay:0.6s;}
+
+@keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.subtitle { color:white; }
+
+
+
+h1{
+font-family:'Dancing Script',cursive;
+color:white;
+font-size:clamp(2rem,5vw,3.5rem);
+}
+
+.container{padding:20px;}
+
+.subtitle{color:white;}
+
+/* countdown */
+#countdown{color:white;margin:10px;}
+
+/* gallery */
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+.gallery img{
+width:100%;
+border-radius:15px;
+cursor:pointer;
+}
+
+/* button */
+button{
+padding:12px 24px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4081;
+font-weight:bold;
+margin-top:20px;
+cursor:pointer;
+}
+
+/* message */
+.message{
+display:none;
+color:white;
+margin-top:20px;
+}
+
+/* lightbox */
+.lightbox{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+.lightbox img{max-width:90%;}
+
+/* floating */
+.float{
+position:absolute;
+animation:floatUp 6s linear;
+}
+@keyframes floatUp{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* cake */
+.cake{
+font-size:80px;
+cursor:pointer;
+animation:floatCake 2s infinite alternate;
+}
+@keyframes floatCake{
+from{transform:translateY(0);}
+to{transform:translateY(-10px);}
+}
+
+.cut{
+animation:cutAnim 0.6s forwards;
+}
+
+#typedText{
+    font-size: 1.8rem;
+     font-style: italic;
+    line-height: 1;
+}
+
+
+
+@keyframes cutAnim{
+0%{transform:scale(1);}
+50%{transform:scale(1.2) rotate(-10deg);}
+100%{transform:scale(0.9) rotate(10deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Many many happy returns of the day
+<span class="name">
+<span>S</span><span>u</span><span>s</span><span>h</span><span>r</span><span>e</span><span>e</span>
+</span> 🎂</h1>
+<p class="subtitle" style="font-size: larger; font-weight: bold; color: #3BE392;">You are truly special & bring happiness everywhere 💕💖</p>
+
+<div id="countdown"></div>
+
+<div class="gallery">
+<img src="image1.jpg">
+<img src="image2.jpg">
+<img src="image3.jpg">
+</div>
+
+<button onclick="startExperience()" style="font-size: medium;">Start Surprise 🎁</button>
+
+<!-- Cake Section -->
+<div id="cakeSection" style="display:none;">
+<div class="cake" onclick="cutCake()">🎂</div>
+<p id="cutText" style="display:none;color:#3BE392; font-size: large;">🎉 Cake Cut Successfully! 🎉</p>
+</div>
+
+<!-- Message -->
+<div class="message" id="msg">
+<p id="typedText"></p>
+<img src="cllg.jpg" style="width:100%;border-radius:15px;">
+</div>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+<img id="lightbox-img">
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+// countdown
+// const birthday=new Date("April 1, 2026 00:00:00").getTime();
+// setInterval(()=>{
+// let now=new Date().getTime();
+// let gap=birthday-now;
+
+// let d=Math.floor(gap/(1000*60*60*24));
+// let h=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+// let m=Math.floor((gap%(1000*60*60))/(1000*60));
+
+// document.getElementById("countdown").innerHTML=
+// gap>0?`⏳ ${d}d ${h}h ${m}m left`:"🎉 It's Today!";
+// },1000);
+
+// typing
+const text=`From the day I met you, life feels lighter and happier ✨\nYour smile and kindness always stand out 💖\nYou’re truly one of a kind 😊\nHappy Birthday Sushree ❤️🎂🫂`;
+
+function typeWriter(){
+let i = 0;
+let target = document.getElementById("typedText");
+
+function typing(){
+    if(i < text.length){
+        if(text.charAt(i) === "\n"){
+            target.innerHTML += "<br>";  // line break
+        } else {
+            target.innerHTML += text.charAt(i);
+        }
+        i++;
+        setTimeout(typing, 40);
+    }
+}
+typing();
+}
+
+
+// start
+function startExperience(){
+document.getElementById('cakeSection').style.display='block';
+document.getElementById('music').play().catch(()=>{});
+}
+
+// cake cut
+function cutCake(){
+let cake=document.querySelector('.cake');
+cake.classList.add('cut');
+
+setTimeout(()=>{cake.innerHTML='🍰';},300);
+
+document.getElementById('cutText').style.display='block';
+
+setTimeout(()=>{
+document.getElementById('msg').style.display='block';
+typeWriter();
+confettiBlast();
+},1000);
+}
+
+// lightbox
+document.querySelectorAll('.gallery img').forEach(img=>{
+img.onclick=()=>{
+document.getElementById('lightbox-img').src=img.src;
+document.getElementById('lightbox').style.display='flex';
+};
+});
+
+// floating
+setInterval(()=>{
+let el=document.createElement('div');
+el.classList.add('float');
+el.innerHTML=Math.random()>0.5?'💖':'🎈';
+el.style.left=Math.random()*100+'vw';
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),6000);
+},500);
+
+// confetti
+function confettiBlast(){
+for(let i=0;i<100;i++){
+let c=document.createElement('div');
+c.style.position='fixed';
+c.style.width='8px';
+c.style.height='8px';
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+c.style.left=Math.random()*100+'vw';
+c.style.top='0';
+c.style.animation='fall 3s linear';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}}
+const style=document.createElement('style');
+style.innerHTML=`@keyframes fall{to{transform:translateY(100vh);opacity:0;}}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
